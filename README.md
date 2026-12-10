@@ -7,24 +7,27 @@ expects, without breaking links or overwriting what you wrote.
 
 ## Install
 
-Claude Code:
+**Claude app:** open **Customize ▸ Plugins**, choose **Add ▸ Add marketplace**,
+and enter `meno-notes/agent`. Then install Meno from **Discover**. It's saved to
+your Claude account, so Cowork, chat and Claude Code all get it.
+
+**ChatGPT app:** open **Plugins**, choose **Add a marketplace**, and enter
+`meno-notes/agent`. Then install Meno.
+
+Meno's **Settings ▸ Intelligence** opens each app and shows the same steps.
+Then ask: "What did I decide in my last meeting?" or "Add 'call Sam' to my
+to-do list for Friday."
+
+The skill works wherever the agent can read files on your Mac: Cowork with
+your vault folder allowed, Claude Code, and ChatGPT's desktop agent. Chat on
+the web or a phone can't see your vault.
+
+### From a terminal
 
 ```bash
 claude plugin marketplace add meno-notes/agent && claude plugin install meno@meno
-```
-
-ChatGPT and Codex:
-
-```bash
 codex plugin marketplace add meno-notes/agent && codex plugin add meno@meno
 ```
-
-Claude app: open **Customize ▸ Plugins**, choose **Add ▸ Add marketplace**, and
-enter `meno-notes/agent`.
-
-Meno's **Settings ▸ Intelligence** shows the same steps. Then ask, in any of
-them: "What did I decide in my last meeting?" or "Add 'call Sam' to my to-do
-list for Friday."
 
 ## On your phone
 
