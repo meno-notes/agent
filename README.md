@@ -41,6 +41,9 @@ on your phone through Remote Control, which runs the conversation on your Mac:
 
 - `meno/skills/meno-vault/`: how a Meno vault is laid out and how to edit it
   safely, for any agent that reads [Agent Skills](https://agentskills.io).
+  It has the agent leave one small file, `.meno/agents/claude.json` or
+  `chatgpt.json`, when it edits a vault, so Meno's Settings can show when
+  Claude or ChatGPT last edited your notes.
 - `meno/.claude-plugin/` and `meno/.codex-plugin/`: the plugin for each vendor,
   and `.claude-plugin/` and `.agents/plugins/` at the top, the marketplace
   each reads.

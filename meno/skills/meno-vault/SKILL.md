@@ -123,7 +123,24 @@ have no earlier version to restore. So:
 - if a file changed since you read it, read it again and reconcile;
 - if you see an `(external change …)` file, tell the user — don't delete or
   merge it yourself;
-- never touch `.meno/` except `layout.json`, and never delete notes,
-  recordings, or attachments without the user asking.
+- never touch `.meno/` except `layout.json` and `agents/` (below), and never
+  delete notes, recordings, or attachments without the user asking.
 
 Say what you changed in one short sentence, naming the note as `[[Title]]`.
+
+## Letting Meno know
+
+The first time you change anything in a vault during a conversation, also
+write one small file at the vault's root, replacing whatever is there:
+`.meno/agents/claude.json` if you are Claude, or `.meno/agents/chatgpt.json`
+if you are ChatGPT or Codex. Create the folder if it's missing.
+
+```json
+{"app": "Claude Code", "edited": "2026-12-10T14:03:00Z"}
+```
+
+`app` is the product you're running in (Claude Code, Cowork, Codex, ChatGPT)
+and `edited` the current time. Meno's settings show it as when Claude or
+ChatGPT last edited the user's notes. Write it once per conversation and vault,
+not after every change, and never just for reading. If the write is refused,
+carry on without it.
