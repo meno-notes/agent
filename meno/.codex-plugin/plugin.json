@@ -1,0 +1,37 @@
+{
+  "name": "meno",
+  "version": "0.3.0",
+  "description": "Search, read and edit your Meno vault: notes, links, tags, reminders and recordings.",
+  "author": {
+    "name": "Aaron Ortbals",
+    "url": "https://meno.md"
+  },
+  "homepage": "https://meno.md",
+  "keywords": [
+    "notes",
+    "markdown",
+    "vault",
+    "obsidian",
+    "meetings",
+    "reminders"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Meno",
+    "shortDescription": "Search, read and edit your Meno notes",
+    "longDescription": "Teaches ChatGPT how a Meno vault works, so it can find, read and edit your notes, meetings and transcripts without breaking links or overwriting your writing.",
+    "developerName": "Meno",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://meno.md",
+    "logo": "./assets/icon.png",
+    "defaultPrompt": [
+      "What did I decide in my last meeting?",
+      "Find my notes about this project",
+      "Add a reminder to my to-do list"
+    ]
+  }
+}

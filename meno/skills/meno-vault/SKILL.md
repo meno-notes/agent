@@ -1,0 +1,129 @@
+---
+name: meno-vault
+description: Read, search, and edit the user's Meno notes vault — Markdown notes, wikilinks, tags, properties, reminders, attachments, and voice memo or meeting recordings and transcripts. Use whenever the user mentions Meno, their notes or vault, a meeting or voice memo they recorded, or asks to find, summarize, create, or update a note, checklist, or reminder.
+---
+
+# Working in a Meno vault
+
+A Meno vault is an ordinary folder of Markdown files, often also opened by
+Obsidian and synced by iCloud. The notes are the user's own writing. Match
+their voice rather than improving it, and prefer creating a note or appending
+to one over replacing anything already there.
+
+## Finding the vault
+
+Ask if the user hasn't named it. On macOS, Meno remembers its vaults; read
+whichever list exists (the second is Meno from the Mac App Store):
+
+```bash
+defaults read app.meno.mac vaultPaths
+defaults read ~/Library/Containers/app.meno.ios/Data/Library/Preferences/app.meno.ios.plist vaultPaths
+```
+
+A vault Meno made in iCloud Drive is
+`~/Library/Mobile Documents/iCloud~app~meno/Documents`. Every vault has a
+`.meno/` folder at its root. With more than one vault, ask which one before
+changing anything, and never copy or move notes between vaults without the
+user's yes.
+
+iCloud may leave a file as a `.icloud` placeholder, or as a file whose
+contents haven't downloaded yet. Treat that as "not downloaded", not as a
+missing or empty note; `brctl download <path>` fetches it.
+
+## Searching
+
+Search the files directly, skipping Meno's private state:
+
+```bash
+rg -n -i --glob '!.meno/**' 'kitchen remodel' "$VAULT"          # text
+rg -l --glob '*.md' --glob '!.meno/**' '^tags:.*\bproject\b|#project\b' "$VAULT"
+rg --files -g '*Plan*.md' "$VAULT"                               # titles
+```
+
+A word in a title, a tag, a property and the body all count, so look in
+more than one place before saying a note doesn't exist. Search `Archive/`
+last.
+
+## What is a note
+
+Every `.md` file is a note except:
+
+- anything under `.meno/` (Meno's private state — never write here, except
+  `layout.json` as described below);
+- the recordings folder: `transcript.md` there belongs to its recording;
+- the chats folder (`<timestamp>.jsonl` conversations with Meno's assistant).
+
+Folder names are per-vault settings in `.meno/layout.json` (`recordings`,
+`attachments`, `chats`, `archive`); the defaults are `Recordings`,
+`Attachments`, `Chats`, and `Archive`, and older vaults use lowercase
+`recordings/` and `attachments/`. Read the file rather than assuming.
+`meetingNotes` and `voiceMemoNotes` name the folders where recording notes
+are created (empty means the vault root).
+`Archive/` holds archived notes: still searchable and linkable, but out of
+the main list — search it last.
+
+## Titles and links
+
+- **The filename is the title.** `Project Plan.md` is `[[Project Plan]]`.
+  There is no separate title property to keep in sync.
+- Titles must be unique across the vault, whatever the folder; a duplicate
+  title makes links ambiguous. Check before creating a note, and on a clash
+  add a numeric suffix (`Project Plan 2.md`) rather than overwriting.
+- Avoid `/ \ : # ^ [ ] |` in new titles.
+- **Renaming or moving a note breaks every `[[link]]` to it** unless you
+  rewrite them. Search the vault for `[[Old Title` (covering `|alias` and
+  `#heading` forms), update each, and also update `favorites` in
+  `.meno/layout.json`, which lists vault-relative paths (a folder ends in `/`).
+  Tell the user how many links you changed.
+- When you mention a note in a reply, write it as `[[Title]]`.
+
+## Front matter, tags, and search terms
+
+Front matter is YAML at the top of the file; Meno shows it as properties.
+Preserve fields you don't recognize, including nested ones, and their order.
+
+- Tags come from `tags:` (or `tag:`) in front matter — list or scalar, `#`
+  optional — and from inline `#tag` in the body. Tags nest: `#work/meno`.
+- Common properties: `source` / `url` (a web source), `author`, `published`,
+  `source_recording` (a recording, see below), and user-defined ones like
+  `status`.
+- Meno's search syntax, useful for telling the user how to find something
+  in the app: words, `"exact phrase"`, `tag:name`, `title:words`,
+  `path:folder`, `[status]`, `[status:now]`, `[status:null]`.
+
+## Attachments
+
+Attachments live in the attachments folder at the vault root, and **paths
+start at the vault root, not the note's folder**:
+
+- images: `![](Attachments/diagram.png)`
+- anything else (PDF, audio, video): `![[report.pdf]]`
+
+Put new files there, give a taken name a numeric suffix, and never reference
+a path outside the vault. Reading a note does not show its embedded files;
+open the attachment itself when its content matters.
+
+## More, when the task needs it
+
+- Checklists and `@` reminders: [references/reminders.md](references/reminders.md)
+- Voice memos, meetings and transcripts: [references/recordings.md](references/recordings.md)
+- Which Markdown and Obsidian syntax Meno draws, and what to avoid writing:
+  [references/markdown.md](references/markdown.md)
+
+## Editing safely
+
+Meno watches the vault and shows a note changed on disk at once, except a
+note the user is typing in: there Meno keeps the user's text and saves your
+version beside it as `<Title> (external change <timestamp>).md`, with a
+warning. Nothing undoes your edit for you, and a note Meno hasn't opened may
+have no earlier version to restore. So:
+
+- read a file immediately before editing it, and make targeted edits rather
+  than rewriting the whole file;
+- if a file changed since you read it, read it again and reconcile;
+- if you see an `(external change …)` file, tell the user — don't delete or
+  merge it yourself;
+- never touch `.meno/` except `layout.json`, and never delete notes,
+  recordings, or attachments without the user asking.
+
+Say what you changed in one short sentence, naming the note as `[[Title]]`.

@@ -1,0 +1,14 @@
+{
+  "name": "meno",
+  "owner": { "name": "Aaron Ortbals" },
+  "metadata": {
+    "description": "Use your Meno notes with Claude."
+  },
+  "plugins": [
+    {
+      "name": "meno",
+      "source": "./meno",
+      "description": "Search, read and edit your Meno vault: notes, links, tags, reminders and recordings."
+    }
+  ]
+}
