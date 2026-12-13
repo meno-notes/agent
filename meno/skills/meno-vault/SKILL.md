@@ -1,6 +1,6 @@
 ---
 name: meno-vault
-description: Read, search, and edit the user's Meno notes vault — Markdown notes, wikilinks, tags, properties, reminders, attachments, and voice memo or meeting recordings and transcripts. Use whenever the user mentions Meno, their notes or vault, a meeting or voice memo they recorded, or asks to find, summarize, create, or update a note, checklist, or reminder.
+description: Read, search, and edit the user's Meno notes vault — Markdown notes, wikilinks, tags, properties, reminders, attachments, HTML pages (artifacts), and voice memo or meeting recordings and transcripts. Use whenever the user mentions Meno, their notes or vault, a meeting or voice memo they recorded, asks to find, summarize, create, or update a note, checklist, or reminder, or to save an artifact or interactive page to their vault.
 ---
 
 # Working in a Meno vault
@@ -93,7 +93,7 @@ Preserve fields you don't recognize, including nested ones, and their order.
 
 ## Attachments
 
-Attachments live in the attachments folder at the vault root, and **paths
+Attachments (files a note embeds) live in the attachments folder at the vault root, and **paths
 start at the vault root, not the note's folder**:
 
 - images: `![](Attachments/diagram.png)`
@@ -109,6 +109,8 @@ open the attachment itself when its content matters.
 - Voice memos, meetings and transcripts: [references/recordings.md](references/recordings.md)
 - Which Markdown and Obsidian syntax Meno draws, and what to avoid writing:
   [references/markdown.md](references/markdown.md)
+- HTML pages, and saving a Claude artifact or ChatGPT canvas to the vault:
+  [references/artifacts.md](references/artifacts.md)
 
 ## Editing safely
 
