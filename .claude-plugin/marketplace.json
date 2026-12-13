@@ -1,14 +1,25 @@
 {
   "name": "meno",
-  "owner": { "name": "Detent Software" },
+  "owner": {
+    "name": "Detent Software",
+    "url": "https://meno.md"
+  },
   "metadata": {
     "description": "Use your Meno notes with Claude."
   },
   "plugins": [
     {
       "name": "meno",
+      "displayName": "Meno",
       "source": "./meno",
-      "description": "Search, read and edit your Meno vault: notes, links, tags, reminders and recordings."
+      "description": "Search, read and edit your Meno vault: notes, links, tags, reminders and recordings.",
+      "author": {
+        "name": "Detent Software",
+        "url": "https://meno.md"
+      },
+      "homepage": "https://meno.md",
+      "repository": "https://github.com/meno-notes/agent",
+      "category": "productivity"
     }
   ]
 }
