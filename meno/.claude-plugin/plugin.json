@@ -1,11 +1,13 @@
 {
   "name": "meno",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Search, read and edit your Meno vault: notes, links, tags, reminders and recordings.",
   "author": {
-    "name": "Detent Software"
+    "name": "Detent Software",
+    "url": "https://meno.md"
   },
   "homepage": "https://meno.md",
+  "icon": "./assets/icon.png",
   "keywords": [
     "notes",
     "markdown",
