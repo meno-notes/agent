@@ -12,8 +12,15 @@
 (`Recordings` by default).
 
 A finished recording creates a note whose front matter has
-`source_recording: recordings/<timestamp>` — that path is the link, and it
-stays valid even if the folder setting later changes.
+`source_recording: <recordings>/<timestamp>`, with the folder named as it was
+when the note was made (`Recordings/2026-12-12T15-41-52.096Z`, or lowercase
+`recordings/…` in older vaults). That path is the link, and it stays valid
+even if the folder setting later changes. Not every recording has a note: if
+none links to it, read its transcript directly.
+
+The folder names are UTC start times, so the newest recording is the last
+name in sorted order. Don't sort by modification date, which changes when a
+transcript is redone.
 
 To answer questions about a meeting:
 

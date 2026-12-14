@@ -12,19 +12,40 @@ to one over replacing anything already there.
 
 ## Finding the vault
 
-Ask if the user hasn't named it. On macOS, Meno remembers its vaults; read
-whichever list exists (the second is Meno from the Mac App Store):
+Use the vault the user names; otherwise their **default vault**, where Meno
+puts new notes. Don't ask which vault when the request doesn't say: work in
+the default, and look in the others only to find something that isn't there.
+Never copy or move notes between vaults without the user's yes.
+
+**Start with the user's context file.** Meno writes one for each Mac: their
+vaults, which is the default, and where each keeps new notes, meeting and
+voice memo notes, daily notes, templates, recordings and Ask AI's chats. Read
+it before anything else, and work as someone who knows that setup would. It is
+Meno's: don't edit it. Read the first of these that exists:
+
+1. `~/Library/Mobile Documents/iCloud~app~meno/Documents/.meno/agents/context/`
+   (Meno's iCloud Drive folder, shown as iCloud Drive › Meno): one
+   `<computer name>.md` per Mac. Read this Mac's (`scutil --get ComputerName`);
+   without a shell, or with no match, the one updated most recently.
+2. `~/Library/Application Support/Meno/context.md`
+
+Without a shell on the Mac (a Claude chat or Cowork task in the cloud, or the
+phone), ask for access to iCloud Drive › Meno to read it, then to the
+vault's folder. Asking for the folders is the user's one step; don't ask them
+where their notes are.
+
+If there is no context file, read Meno's settings (the second pair is Meno
+from the Mac App Store), and only then ask:
 
 ```bash
-defaults read app.meno.mac vaultPaths
-defaults read ~/Library/Containers/app.meno.ios/Data/Library/Preferences/app.meno.ios.plist vaultPaths
+defaults read app.meno.mac vaultPaths; defaults read app.meno.mac defaultVaultPath
+P=~/Library/Containers/app.meno.ios/Data/Library/Preferences/app.meno.ios.plist
+defaults read "$P" vaultPaths; defaults read "$P" defaultVaultPath
 ```
 
 A vault Meno made in iCloud Drive is
 `~/Library/Mobile Documents/iCloud~app~meno/Documents`. Every vault has a
-`.meno/` folder at its root. With more than one vault, ask which one before
-changing anything, and never copy or move notes between vaults without the
-user's yes.
+`.meno/` folder at its root.
 
 iCloud may leave a file as a `.icloud` placeholder, or as a file whose
 contents haven't downloaded yet. Treat that as "not downloaded", not as a
@@ -51,16 +72,34 @@ Every `.md` file is a note except:
 - anything under `.meno/` (Meno's private state — never write here, except
   `layout.json` as described below);
 - the recordings folder: `transcript.md` there belongs to its recording;
-- the chats folder (`<timestamp>.jsonl` conversations with Meno's assistant).
+- the chats folder (`<timestamp>.jsonl` conversations with Meno's assistant,
+  Ask AI; see below).
 
 Folder names are per-vault settings in `.meno/layout.json` (`recordings`,
 `attachments`, `chats`, `archive`); the defaults are `Recordings`,
 `Attachments`, `Chats`, and `Archive`, and older vaults use lowercase
 `recordings/` and `attachments/`. Read the file rather than assuming.
-`meetingNotes` and `voiceMemoNotes` name the folders where recording notes
-are created (empty means the vault root).
+`newNotes` names the folder for new notes, and `meetingNotes` and
+`voiceMemoNotes` the folders where recording notes are created; empty means
+the vault root.
 `Archive/` holds archived notes: still searchable and linkable, but out of
 the main list — search it last.
+
+## Ask AI's chats
+
+Each conversation is one file in the chats folder, named by its UTC start time,
+so the newest is the last name in sorted order. Every line is one JSON record
+whose `record` field says what it is:
+
+- `header`: the chat's `title` and settings; if there are several, the last wins.
+- `shown`: a message as the person saw it, with `role` (`user`, `assistant`,
+  or `failure`), `text`, and `writtenAt`. Read these to answer what was asked
+  or said.
+- `retracted`: the `id` of a `shown` message taken back; skip that message.
+- `transcript` and `timing`: the model's own copy, with tool calls, and how
+  long turns took. Skip them.
+
+Read only: never edit or delete a chat file.
 
 ## Titles and links
 
@@ -125,7 +164,8 @@ have no earlier version to restore. So:
 - if a file changed since you read it, read it again and reconcile;
 - if you see an `(external change …)` file, tell the user — don't delete or
   merge it yourself;
-- never touch `.meno/` except `layout.json` and `agents/` (below), and never
+- never touch `.meno/` except `layout.json` and your own file in `agents/`
+  (below; `context/` is Meno's), and never
   delete notes, recordings, or attachments without the user asking.
 
 Say what you changed in one short sentence, naming the note as `[[Title]]`.

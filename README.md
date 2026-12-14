@@ -19,8 +19,15 @@ Then ask: "What did I decide in my last meeting?" or "Add 'call Sam' to my
 to-do list for Friday."
 
 The skill works wherever the agent can read files on your Mac: Cowork with
-your vault folder allowed, Claude Code, and ChatGPT's desktop agent. Chat on
-the web or a phone can't see your vault.
+your vault folder connected, Claude Code, and ChatGPT's desktop agent.
+
+**Your setup.** Meno keeps a short description of how you've set it up on
+each Mac (your vaults, which is the default, where meetings, voice memos,
+daily notes and Ask AI chats go) where the skill looks for it. Ask without
+naming a vault and the agent works in your default, the way you would. A
+Claude chat or Cowork task in the cloud asks, the first time, to reach
+iCloud Drive › Meno (where the description is) and then your vault's folder;
+allow both.
 
 ### From a terminal
 
@@ -31,17 +38,20 @@ codex plugin marketplace add meno-notes/agent && codex plugin add meno@meno
 
 ## On your phone
 
-While your Mac is awake, you can use your vaults from the Claude or ChatGPT app
-on your phone through Remote Control, which runs the conversation on your Mac:
+Both need your Mac awake, with the Claude or ChatGPT app open on it:
 
-- Claude: [Remote Control](https://code.claude.com/docs/en/remote-control)
+- Claude: start a [Cowork task](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)
+  from the Claude app on your phone. It reaches the vault folders connected
+  on your Mac through the Claude desktop app.
 - ChatGPT: [Remote Control](https://learn.chatgpt.com/codex/remote-connections)
+  runs the conversation on your Mac.
 
 ## What's inside
 
 - `meno/skills/meno-vault/`: how a Meno vault is laid out and how to edit it
   safely, for any agent that reads [Agent Skills](https://agentskills.io).
-  It has the agent leave one small file, `.meno/agents/claude.json` or
+  It reads the context file Meno writes about your setup, and has the agent
+  leave one small file, `.meno/agents/claude.json` or
   `chatgpt.json`, when it edits a vault, so Meno's Settings can show when
   Claude or ChatGPT last edited your notes.
 - `meno/.claude-plugin/` and `meno/.codex-plugin/`: the plugin for each vendor,
