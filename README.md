@@ -57,3 +57,7 @@ Both need your Mac awake, with the Claude or ChatGPT app open on it:
 - `meno/.claude-plugin/` and `meno/.codex-plugin/`: the plugin for each vendor,
   and `.claude-plugin/` and `.agents/plugins/` at the top, the marketplace
   each reads.
+
+## License
+
+[MIT](LICENSE).
