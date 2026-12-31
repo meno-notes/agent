@@ -2,7 +2,8 @@
 
 ```
 <recordings>/<UTC timestamp>/
-  mic.aac, system.aac (meetings)   audio — never modify or delete
+  mic.aac, system.aac (meetings)   audio — never modify or delete; shared-in
+                                   recordings keep their type (mic.m4a)
   transcript.json                  canonical record: segments, speakers, summary
   transcript.md                    readable transcript
 <recordings>/dictation/<timestamp>/  dictation; never becomes a note

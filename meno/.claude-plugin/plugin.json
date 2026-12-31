@@ -1,12 +1,14 @@
 {
   "name": "meno",
-  "version": "0.6.2",
+  "version": "0.9.2",
   "description": "Search, read and edit your Meno vault: notes, links, tags, reminders and recordings.",
+  "displayName": "Meno",
   "author": {
     "name": "Detent Software",
     "url": "https://meno.md"
   },
   "homepage": "https://meno.md",
+  "privacyPolicyUrl": "https://meno.md/privacy/",
   "repository": "https://github.com/meno-notes/agent",
   "license": "MIT",
   "keywords": [

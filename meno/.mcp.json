@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meno": {
+      "type": "http",
+      "url": "https://mcp.meno.md/mcp"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "meno",
-  "version": "0.6.2",
+  "version": "0.9.2",
   "description": "Search, read and edit your Meno vault: notes, links, tags, reminders and recordings.",
   "author": {
     "name": "Detent Software",
@@ -16,6 +16,7 @@
     "reminders"
   ],
   "skills": "./skills/",
+  "mcpServers": {},
   "interface": {
     "displayName": "Meno",
     "shortDescription": "Search, read and edit your Meno notes",
