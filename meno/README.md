@@ -17,9 +17,9 @@ There are two ways to reach your notes:
 - **On your Mac, with your vault's folder.** When Claude or ChatGPT can read
   files on your Mac, the plugin's skill teaches it how a Meno vault works. You
   don't need to connect anything.
-- **From anywhere, with Meno's connector.** This is optional. Ask from any device, your phone included, while your Mac
-  is on, awake and online with Meno running. In Meno on your Mac, open
-  **Settings ▸ Agents** and turn on **Use from Anywhere**. If you don't see it,
+- **Remotely, with Meno's connector.** This is optional. Ask from any device,
+  your phone included, while your Mac is on, awake and online with Meno running. In Meno on your Mac, open
+  **Settings ▸ Agents** and turn on **Remote Access**. If you don't see it,
   your Meno doesn't have it yet. In Claude, open this plugin's **Connectors**
   tab, choose **Connect** and enter the code Meno shows. In ChatGPT, the
   connector is added on its website instead; Meno shows the steps. You choose which vaults they can use and

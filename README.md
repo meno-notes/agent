@@ -49,14 +49,15 @@ Claude chat or Cowork task in the cloud asks, the first time, to reach
 iCloud Drive › Meno (where the description is) and then your vault's folder;
 allow both.
 
-## From your phone, or anywhere
+## With Remote Access: your phone or any other device
 
-This needs a Meno for Mac with **Use from Anywhere** in **Settings ▸ Agents**,
+This needs a Meno for Mac with **Remote Access** in **Settings ▸ Agents**,
 which the public version doesn't have yet. Your Mac needs to be on, awake and
 online, with Meno running.
 
-In Meno on your Mac, open **Settings ▸ Agents** and turn on **Use from
-Anywhere**. Meno shows a code for connecting each app.
+In Meno on your Mac, open **Settings ▸ Agents** and turn on **Remote Access**.
+Then open the **Settings…** for Claude or ChatGPT there and choose **Connect…**
+to see its code.
 
 **Claude**
 

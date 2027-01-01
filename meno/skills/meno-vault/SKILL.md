@@ -36,9 +36,9 @@ With both, prefer the files: they can do more, and need neither Meno open nor
 the internet. But never use one way to get around a refusal from the other.
 
 **Connecting Meno.** From a phone or another computer the user needs Meno's
-connector, and a Meno for Mac that has **Use from Anywhere** in Settings ▸
-Agents; older versions don't. There, **Set Up…** ▸ **From anywhere** shows the
-steps and a code. In Claude it is this plugin's Connectors tab; ChatGPT's is
+connector, and a Meno for Mac that has **Remote Access** in Settings ▸ Agents;
+older versions don't. There, the **Settings…** for Claude or ChatGPT ▸
+**Install Steps…** ▸ **With Remote Access** shows the steps and a code. In Claude it is this plugin's Connectors tab; ChatGPT's is
 added on its website. At their Mac they need none of this: the folder is enough.
 
 ## What is a note
