@@ -14,14 +14,15 @@ Ask in your own words:
 
 There are two ways to reach your notes:
 
-- **Your vault's folder.** When Claude or ChatGPT can read files on your Mac,
-  the plugin's skill teaches it how a Meno vault works.
-- **Meno's connector.** Ask from any device, your phone included, while your Mac
+- **On your Mac, with your vault's folder.** When Claude or ChatGPT can read
+  files on your Mac, the plugin's skill teaches it how a Meno vault works. You
+  don't need to connect anything.
+- **From anywhere, with Meno's connector.** This is optional. Ask from any device, your phone included, while your Mac
   is on, awake and online with Meno running. In Meno on your Mac, open
   **Settings ▸ Agents** and turn on **Use from Anywhere**. If you don't see it,
   your Meno doesn't have it yet. In Claude, open this plugin's **Connectors**
-  tab, choose **Connect** and enter the code Meno shows. ChatGPT connects on its
-  website; Meno shows the steps. You choose which vaults they can use and
+  tab, choose **Connect** and enter the code Meno shows. In ChatGPT, the
+  connector is added on its website instead; Meno shows the steps. You choose which vaults they can use and
   whether they can change notes. If they can, they can also rename, move and
   delete them. Meno keeps earlier versions, and deleted notes go to the Trash.
 

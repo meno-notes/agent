@@ -10,7 +10,7 @@
 ```
 
 `<recordings>` is the `recordings` folder in `.meno/layout.json`
-(`Recordings` by default).
+(`Recordings` by default); `vault_overview` names it in a newer Meno.
 
 A finished recording creates a note whose front matter has
 `source_recording: <recordings>/<timestamp>`, with the folder named as it was

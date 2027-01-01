@@ -5,24 +5,38 @@ works: notes, links, tags, reminders, meetings and transcripts. With it, an
 agent that can read your files finds, reads and edits your notes the way Meno
 expects, without breaking links or overwriting what you wrote.
 
-Meno also has a connector, so you can ask about your notes from any device,
-your phone included, while your Mac is on with Meno running. It needs a Meno for
-Mac with **Use from Anywhere** in its settings, which the public version doesn't
-have yet.
+That is all you need on your Mac. To ask about your notes from any device, your
+phone included, you can also connect Claude or ChatGPT to Meno.
 
-## Install
+## On your Mac
 
-**Claude app:** open **Customize ▸ Plugins**, choose **Add ▸ Add marketplace**,
-and enter `meno-notes/agent`. Then install Meno from **Discover**. It's saved to
-your Claude account, so Cowork, chat and Claude Code all get it.
+This adds the skill. There's nothing to connect and no account to make.
 
-**ChatGPT app:** open **Plugins**, choose **Add a marketplace**, and enter
-`meno-notes/agent`. Then install Meno.
+**Claude app**
 
-Meno's **Settings ▸ Agents** (**Intelligence** in older versions) opens each app
-and shows the same steps.
+1. Open **Customize ▸ Plugins** and choose **Add ▸ Add marketplace ▸ Add from a
+   repository**.
+2. Enter `meno-notes/agent`.
+3. In **Discover**, open Meno and add it.
+
+It's saved to your Claude account, so Cowork, chat and Claude Code all get it.
+Claude also lists Meno's connector. You can leave it unconnected.
+
+**ChatGPT app for Mac**
+
+1. Open **Plugins** and choose **Add ▸ Add a marketplace**.
+2. Enter `meno-notes/agent` as the source and choose **Add marketplace**.
+3. Under **Personal**, open Meno and choose **Connect**. This adds the skill.
+
+**Terminal**
+
+```bash
+claude plugin marketplace add meno-notes/agent && claude plugin install meno@meno
+codex plugin marketplace add meno-notes/agent && codex plugin add meno@meno
+```
+
 Then ask: "What did I decide in my last meeting?" or "Add 'call Sam' to my
-to-do list for Friday."
+to-do list for Friday." If it asks for your vault's folder, allow it.
 
 The skill works wherever the agent can read files on your Mac: Cowork with
 your vault folder connected, Claude Code, and ChatGPT's desktop agent.
@@ -35,30 +49,40 @@ Claude chat or Cowork task in the cloud asks, the first time, to reach
 iCloud Drive › Meno (where the description is) and then your vault's folder;
 allow both.
 
-### From a terminal
+## From your phone, or anywhere
 
-```bash
-claude plugin marketplace add meno-notes/agent && claude plugin install meno@meno
-codex plugin marketplace add meno-notes/agent && codex plugin add meno@meno
-```
+This needs a Meno for Mac with **Use from Anywhere** in **Settings ▸ Agents**,
+which the public version doesn't have yet. Your Mac needs to be on, awake and
+online, with Meno running.
 
-## On your phone
+In Meno on your Mac, open **Settings ▸ Agents** and turn on **Use from
+Anywhere**. Meno shows a code for connecting each app.
 
-Your Mac needs to be on, awake and online.
+**Claude**
 
-- **With Meno's connector:** in Meno on your Mac, open **Settings ▸ Agents** and
-  turn on **Use from Anywhere**. If you don't see it, your Meno doesn't have it
-  yet. Meno shows a code for connecting each app:
-  - **Claude:** open Meno's **Connectors** tab under Plugins, choose
-    **Connect** and enter the code.
-  - **ChatGPT:** on [ChatGPT's website](https://chatgpt.com/plugins), choose
-    **Add ▸ Add custom MCP server**, enter `https://mcp.meno.md/mcp`, then the
-    code. Your ChatGPT plan decides whether you can add one. On your phone, type
-    @ in a chat and choose Meno.
+1. Add the plugin in the Claude app, as above.
+2. In Plugins, open **Meno**, then **Connectors**, and choose **Connect**.
+3. Enter the code from Meno.
 
-  You choose which vaults they can use and whether they can change notes. If
-  they can, they can also rename, move and delete them. Meno keeps earlier
-  versions, and deleted notes go to the Trash.
+**ChatGPT** (you don't need the plugin on your Mac for this)
+
+1. On [ChatGPT's website](https://chatgpt.com/plugins), choose **Add ▸ Add
+   custom MCP server**. Your ChatGPT plan decides whether you can.
+2. Name it Meno, and enter `https://mcp.meno.md/mcp` under **Connection**.
+3. Tick **I understand and want to continue**, then choose **Create as a
+   plugin**. Install or connect it if ChatGPT asks.
+4. Enter the code from Meno.
+5. On your phone, type @ in a new chat and choose Meno. If it isn't there, close
+   and reopen the ChatGPT app.
+
+You choose which vaults each one can use and whether it can change notes. If it
+can, it can also rename, move and delete them. Meno keeps earlier versions, and
+deleted notes go to the Trash.
+
+### Without Meno's connector
+
+The vendors' own apps can also reach your Mac from your phone:
+
 - **Claude, with your vault's folder:** start a [Cowork task](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)
   from the Claude app on your phone. It reaches the vault folders connected
   on your Mac while the Claude app is open there.

@@ -1,5 +1,8 @@
 # Pages (artifacts)
 
+Saving a page needs the vault's files. Meno's tools can't create one: with only
+those, say so, and give the user the page to save from their Mac.
+
 An `.html` file in the vault can open in Meno as a working page: its scripts
 run and its buttons work, like an artifact in Claude or a canvas in ChatGPT.
 The user turns this on in **Settings ▸ Labs ▸ Artifacts**; with it off, Meno
